@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const pages = ["", "/program", "/research", "/workshops", "/performances", "/apply"];
+  const pages = ["", "/program", "/senior-program", "/research", "/workshops", "/performances", "/apply"];
   const programs = await getPrograms("ko");
   const entry = (path: string): MetadataRoute.Sitemap[number] => ({
     url: `${base}/ko${path}`,

@@ -46,7 +46,15 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   if (!isLang(lang)) notFound();
   const [t, ui] = [await getContent(lang), getUI(lang)];
   const nav = [
-    { key: "program", label: t.nav.program, href: `/${lang}/program` },
+    {
+      key: "program",
+      label: t.nav.program,
+      href: `/${lang}/program`,
+      children: [
+        { key: "general-program", label: lang === "ko" ? "일반 프로그램" : "General Program", href: `/${lang}/program` },
+        { key: "senior-program", label: lang === "ko" ? "시니어 프로그램" : "Senior Program", href: `/${lang}/senior-program` },
+      ],
+    },
     { key: "research", label: t.nav.research, href: `/${lang}/research` },
     { key: "workshops", label: t.nav.workshops, href: `/${lang}/workshops` },
     { key: "performances", label: t.nav.performances, href: `/${lang}/performances` },

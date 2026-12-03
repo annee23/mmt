@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 type Props = {
   lang: "ko" | "en";
-  nav: { label: string; href: string; key: string }[];
+  nav: { label: string; href: string; key: string; children?: { label: string; href: string; key: string }[] }[];
   brand: string;
   menuLabel: string;
   closeLabel: string;
@@ -62,18 +62,49 @@ export function Header({ lang, nav, brand, menuLabel, closeLabel, switchLabel }:
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {nav.map((n) => (
-            <Link
-              key={n.key}
-              href={n.href}
-              aria-current={isActive(n.href) ? "page" : undefined}
-              className={`font-title text-[14px] tracking-[0.14em] uppercase transition-colors hover:text-burgundy ${
-                isActive(n.href) ? "text-burgundy" : "text-brown"
-              }`}
-            >
-              {n.label}
-            </Link>
-          ))}
+          {nav.map((n) => {
+            const active = n.children?.some((child) => isActive(child.href)) || isActive(n.href);
+            return n.children ? (
+              <details key={n.key} className="group relative">
+                <summary
+                  aria-current={active ? "page" : undefined}
+                  className={`flex cursor-pointer list-none items-center gap-2 font-title text-[14px] tracking-[0.14em] uppercase transition-colors hover:text-burgundy ${
+                    active ? "text-burgundy" : "text-brown"
+                  }`}
+                >
+                  {n.label}
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
+                    <path d="m2 4 4 4 4-4" />
+                  </svg>
+                </summary>
+                <div className="absolute left-0 top-full z-50 mt-3 min-w-48 border border-[var(--rule)] bg-ivory px-5 py-3 shadow-lg">
+                  {n.children.map((child) => (
+                    <Link
+                      key={child.key}
+                      href={child.href}
+                      aria-current={isActive(child.href) ? "page" : undefined}
+                      className={`block whitespace-nowrap py-2 font-title text-[13px] transition-colors hover:text-burgundy ${
+                        isActive(child.href) ? "text-burgundy" : "text-brown"
+                      }`}
+                    >
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <Link
+                key={n.key}
+                href={n.href}
+                aria-current={isActive(n.href) ? "page" : undefined}
+                className={`font-title text-[14px] tracking-[0.14em] uppercase transition-colors hover:text-burgundy ${
+                  isActive(n.href) ? "text-burgundy" : "text-brown"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-5">
@@ -111,18 +142,49 @@ export function Header({ lang, nav, brand, menuLabel, closeLabel, switchLabel }:
           </button>
         </div>
         <nav aria-label="Mobile" className="wrap flex flex-1 flex-col justify-start gap-1 pt-8">
-          {nav.map((n, i) => (
-            <Link
-              key={n.key}
-              href={n.href}
-              onClick={() => setOpen(false)}
-              aria-current={isActive(n.href) ? "page" : undefined}
-              className="flex items-baseline gap-4 border-b border-[var(--rule)] py-3 font-title-kr text-[14px] text-brown"
-            >
-              <span className="font-title w-8 text-sm text-bronze-deep">{String(i + 1).padStart(2, "0")}</span>
-              {n.label}
-            </Link>
-          ))}
+          {nav.map((n, i) => {
+            const active = n.children?.some((child) => isActive(child.href)) || isActive(n.href);
+            return n.children ? (
+              <details key={n.key} className="border-b border-[var(--rule)]">
+                <summary
+                  aria-current={active ? "page" : undefined}
+                  className="flex cursor-pointer list-none items-baseline justify-between gap-4 py-3 font-title-kr text-[14px] text-brown"
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="font-title w-8 text-sm text-bronze-deep">{String(i + 1).padStart(2, "0")}</span>
+                    {n.label}
+                  </span>
+                  <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
+                    <path d="m2 4 4 4 4-4" />
+                  </svg>
+                </summary>
+                <div className="flex flex-col pb-3 pl-12">
+                  {n.children.map((child) => (
+                    <Link
+                      key={child.key}
+                      href={child.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive(child.href) ? "page" : undefined}
+                      className={`py-2 font-title-kr text-[13px] ${isActive(child.href) ? "text-burgundy" : "text-brown/75"}`}
+                    >
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <Link
+                key={n.key}
+                href={n.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(n.href) ? "page" : undefined}
+                className="flex items-baseline gap-4 border-b border-[var(--rule)] py-3 font-title-kr text-[14px] text-brown"
+              >
+                <span className="font-title w-8 text-sm text-bronze-deep">{String(i + 1).padStart(2, "0")}</span>
+                {n.label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="wrap flex items-center justify-between pb-10 pt-6">{langSwitch}</div>
       </div>
