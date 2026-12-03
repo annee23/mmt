@@ -59,7 +59,6 @@ const copy = {
     ],
     ctaTitle: "기관 환경에 맞는 음악치료를 함께 이야기해요",
     ctaBody: "참여 인원과 공간, 희망하는 운영 방식 등을 알려주시면 가능한 구성을 함께 살펴보겠습니다.",
-    footerNote: "페이지의 기록 예시는 설명용이며, 특정 개인의 치료 결과를 보장하지 않습니다.",
   },
   en: {
     eyebrow: "SENIOR MUSIC THERAPY",
@@ -111,7 +110,6 @@ const copy = {
     ],
     ctaTitle: "Let's discuss music therapy for your care setting",
     ctaBody: "Tell us about your participants, space, and preferred schedule, and we can explore a suitable format together.",
-    footerNote: "Examples on this page are illustrative and do not guarantee a particular therapeutic outcome.",
   },
 } as const;
 
@@ -252,7 +250,6 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
           <h2 className={`${titleFont} text-2xl md:text-3xl`}>{page.ctaTitle}</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-[1.7] text-brown/75">{page.ctaBody}</p>
           <a className="btn btn-solid mt-7" href={trialHref} {...(staticPreview ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{page.inquiry}</a>
-          <p className="mt-5 text-xs leading-[1.6] text-brown/60">{page.footerNote}</p>
         </div>
       </section>
     </div>
