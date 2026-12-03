@@ -36,7 +36,7 @@ function copy(rel) {
     filter: (src) => !skip.has(path.relative(root, src).split(path.sep).join("/")),
   });
 }
-["src", "public", "package.json", "tsconfig.json", "next.config.ts", "image-loader.ts"].forEach(copy);
+["src", "public", "package.json", "tsconfig.json", "next.config.ts", "postcss.config.mjs", "image-loader.ts"].forEach(copy);
 fs.symlinkSync(path.join(root, "node_modules"), path.join(work, "node_modules"), "dir");
 
 // Pages are rendered once at build time here, so drop the per-request flag from the layout.
