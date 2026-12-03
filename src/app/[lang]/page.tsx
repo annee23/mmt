@@ -297,8 +297,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         )}
         <div>
           <Chapter no={STATIC_SITE ? "07" : "08"} label={ch.contact} />
-          <h2 className={`${titleFont} mt-8 text-2xl md:text-2xl`}>{t.contact.heading}</h2>
-          <dl className="mt-6 space-y-4">
+          <dl className="mt-8 space-y-4">
             <div>
               <dt className="text-sm text-bronze-deep">{ui.contact.email}</dt>
               <dd>

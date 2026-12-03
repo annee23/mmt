@@ -136,6 +136,7 @@ b {
     font-family: var(--f-sans); font-size: var(--meta); font-weight: 600; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--color-bronze-deep);
   }
+  .page-heading .chapter { font-size: 12px; }
   .chapter::after { content: ""; height: 1px; flex: 1; background: var(--rule); max-width: 9rem; }
   .chapter b { font-weight: 600; color: var(--color-glow-pink); }
 

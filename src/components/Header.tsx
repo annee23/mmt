@@ -78,6 +78,7 @@ export function Header({ lang, nav, brand, menuLabel, closeLabel, switchLabel }:
 
         <div className="flex items-center gap-5">
           <div className="hidden lg:block">{langSwitch}</div>
+          <div className="lg:hidden">{langSwitch}</div>
           <button
             type="button"
             className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"

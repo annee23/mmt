@@ -24,9 +24,9 @@ export default async function RecommendationsPage({ params }: PageProps<"/[lang]
 
   return (
     <div className="wrap pb-24 pt-14 md:pt-24">
-      <header>
+      <header className="page-heading">
         <Chapter no="04" label={t.recommendation.eyebrow} />
-        <h1 className={`${titleFont} mt-6 text-[clamp(3.25rem,8vw,6rem)]`}>{t.recommendation.heading}</h1>
+        <h1 className={`${titleFont} mt-6 text-[clamp(3.75rem,9vw,6.9rem)]`}>{t.recommendation.heading}</h1>
         <p className="mt-5 max-w-3xl text-brown/80">{t.recommendation.intro}</p>
       </header>
 

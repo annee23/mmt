@@ -62,10 +62,10 @@ export default async function ProgramDetail({ params }: PageProps<"/[lang]/progr
         </Link>
       </div>
 
-      <header className="wrap grid gap-10 pb-14 pt-8 md:grid-cols-12 md:gap-14 md:pb-20">
+      <header className="page-heading wrap grid gap-10 pb-14 pt-8 md:grid-cols-12 md:gap-14 md:pb-20">
         <div className="md:col-span-7 md:pt-6">
           <Chapter no="—" label={program.format || t.program.heading} />
-          <h1 className="font-title mt-6 text-[clamp(1.39rem,3.5vw,2.78rem)]">{program.name}</h1>
+          <h1 className="font-title mt-6 text-[clamp(1.6rem,4vw,3.2rem)]">{program.name}</h1>
           <p className="mt-6 max-w-xl text-[1.0rem] leading-[1.9]">{program.summary}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <StateBadge state={program.state} ui={ui} />

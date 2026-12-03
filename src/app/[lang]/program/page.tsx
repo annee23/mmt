@@ -26,9 +26,9 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
 
   return (
     <>
-      <header className="wrap pb-10 pt-14 md:pb-16 md:pt-24">
+      <header className="page-heading wrap pb-10 pt-14 md:pb-16 md:pt-24">
         <Chapter no="—" label={t.program.eyebrow} />
-        <h1 className={`${titleFont} mt-6 text-[clamp(1.62rem,4.1vw,3.19rem)]`}>{t.program.heading}</h1>
+        <h1 className={`${titleFont} mt-6 text-[clamp(1.86rem,4.7vw,3.67rem)]`}>{t.program.heading}</h1>
       </header>
 
       <section aria-labelledby="approach" className="wrap pb-16 md:pb-24">

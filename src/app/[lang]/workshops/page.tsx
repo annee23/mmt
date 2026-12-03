@@ -20,9 +20,9 @@ export default async function WorkshopsPage({ params }: PageProps<"/[lang]/works
 
   return (
     <div className="wrap pb-24 pt-14 md:pt-24">
-      <header>
+      <header className="page-heading">
         <Chapter no="07" label={t.workshops.eyebrow} />
-        <h1 className={`${titleFont} mt-6 text-[var(--display-md)]`}>{t.workshops.heading}</h1>
+        <h1 className={`${titleFont} mt-6 text-[clamp(32px,3.45vw,50px)]`}>{t.workshops.heading}</h1>
       </header>
       <ol className="mt-16 flex flex-col gap-[104px] md:mt-[104px]">
         {t.workshops.items.map((item, i) => {
@@ -33,9 +33,9 @@ export default async function WorkshopsPage({ params }: PageProps<"/[lang]/works
 
           const media = i === 0 && images.length >= 3 ? (
             <div className="flex flex-col gap-4">
-              <div className="grid grid-cols-[3fr_5fr] gap-4">
-                <Photo src={images[0]} alt={`${item.title} 1`} ratio="4/5" sizes="(min-width:768px) 18vw, 35vw" />
-                <Photo src={images[1]} alt={`${item.title} 2`} ratio="4/3" sizes="(min-width:768px) 30vw, 60vw" />
+              <div className="grid grid-cols-2 gap-4">
+                <Photo src={images[0]} alt={`${item.title} 1`} ratio="4/3" sizes="(min-width:768px) 22vw, 50vw" />
+                <Photo src={images[1]} alt={`${item.title} 2`} ratio="4/3" sizes="(min-width:768px) 22vw, 50vw" />
               </div>
               <Photo src={images[2]} alt={`${item.title} 3`} sizes="(min-width:768px) 55vw, 100vw" plain />
             </div>

@@ -24,9 +24,9 @@ export default async function ResearchPage({ params }: PageProps<"/[lang]/resear
 
   return (
     <div className="wrap pb-24 pt-14 md:pt-24">
-      <header>
+      <header className="page-heading">
         <Chapter no="03" label={t.research.eyebrow} />
-        <h1 className={`${titleFont} mt-6 text-[clamp(1.62rem,4.1vw,3.19rem)]`}>{t.research.heading}</h1>
+        <h1 className={`${titleFont} mt-6 text-[clamp(1.86rem,4.7vw,3.67rem)]`}>{t.research.heading}</h1>
       </header>
 
       <ol className="mt-12">
