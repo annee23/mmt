@@ -19,14 +19,6 @@ const nextConfig: NextConfig = {
   ...(staticExport
     ? { output: "export" as const, basePath: process.env.STATIC_BASE_PATH ?? "", trailingSlash: true }
     : {}),
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
   images: {
     ...(staticExport ? { loader: "custom" as const, loaderFile: "./image-loader.ts" } : {}),
     formats: ["image/avif", "image/webp"],
