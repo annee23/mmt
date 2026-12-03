@@ -8,6 +8,7 @@ import type { AdminProfile } from "@/lib/admin";
 const NAV = [
   ["/admin", "대시보드"],
   ["/admin/applications", "신청자"],
+  ["/admin/senior-trial-inquiries", "시니어 무료 시강"],
   ["/admin/programs", "프로그램·일정"],
   ["/admin/content", "콘텐츠"],
   ["/admin/subscribers", "구독자"],

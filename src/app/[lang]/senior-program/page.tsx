@@ -131,6 +131,8 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
   if (!isLang(lang)) notFound();
   const page = copy[lang];
   const titleFont = lang === "ko" ? "font-title-kr" : "font-title";
+  const staticPreview = process.env.NEXT_PUBLIC_STATIC_SITE === "1";
+  const trialHref = staticPreview ? trialFormUrl : `/${lang}/senior-apply`;
 
   return (
     <div className="pb-24">
@@ -141,7 +143,7 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
         </h1>
         <p className="mt-6 max-w-2xl text-[15px] leading-[1.8] text-brown/75">{page.intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a className="btn btn-solid" href={trialFormUrl} target="_blank" rel="noopener noreferrer">{page.inquiry}</a>
+          <a className="btn btn-solid" href={trialHref} {...(staticPreview ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{page.inquiry}</a>
           <Link className="btn" href={`/${lang}/program`}>{page.general}</Link>
         </div>
         <div className="mt-16 border-y border-[var(--rule)] py-5">
@@ -249,7 +251,7 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
         <div className="border border-[var(--rule)] bg-[#f8f4ee] px-6 py-10 text-center md:px-12 md:py-14">
           <h2 className={`${titleFont} text-2xl md:text-3xl`}>{page.ctaTitle}</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-[1.7] text-brown/75">{page.ctaBody}</p>
-          <a className="btn btn-solid mt-7" href={trialFormUrl} target="_blank" rel="noopener noreferrer">{page.inquiry}</a>
+          <a className="btn btn-solid mt-7" href={trialHref} {...(staticPreview ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{page.inquiry}</a>
           <p className="mt-5 text-xs leading-[1.6] text-brown/60">{page.footerNote}</p>
         </div>
       </section>

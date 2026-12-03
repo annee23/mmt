@@ -18,6 +18,7 @@ const skip = new Set([
   "src/app/api",
   "src/app/admin",
   "src/app/[lang]/apply",
+  "src/app/[lang]/senior-apply",
   "src/app/[lang]/unsubscribe",
   "src/app/sitemap.ts",
   "src/app/robots.ts",

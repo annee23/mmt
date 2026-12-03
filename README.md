@@ -16,7 +16,7 @@ The full site (apply flow, admin) needs a server: use the Vercel deployment belo
 ## Deploy (Supabase + Vercel)
 
 1. **Supabase project** → SQL editor (or `supabase db push`): run the files in `supabase/migrations/` in order
-   (`init` → `seed` → `submit_application`). Seed contains the 5 original programs; no schedule/fee is invented.
+   (`init` → `seed` → `submit_application` → `senior_trial_inquiries`). Seed contains the 5 original programs; no schedule/fee is invented.
 2. **Vercel** → import the repo, set env vars (see `.env.example`):
    `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (secret, server only), `NEXT_PUBLIC_SITE_URL`.
 3. **Create the first admin** (locally, with the same env vars in `.env.local`):
@@ -27,6 +27,7 @@ The full site (apply flow, admin) needs a server: use the Vercel deployment belo
    `--sensitive` allows reading health answers; grant it sparingly.
 4. Sign in at `/admin/login`, then:
    - **신청서·개인정보**: review the privacy/consent text (initial template — confirm operator name, retention periods) and set whether *name* is required.
+   - **시니어 무료 시강**: review and manage free-trial inquiries; sensitive participant characteristics require the separate sensitive-data permission.
    - **프로그램·일정**: add sessions, capacity, fees, deadlines, recruiting status, cover images.
    - **CSV 가져오기**: import the Google Form export (dry-run first; re-import is idempotent).
 5. Supabase Auth → disable public sign-ups (only the script creates admins).
@@ -35,7 +36,7 @@ The full site (apply flow, admin) needs a server: use the Vercel deployment belo
 
 - The browser never sees the service-role key. Anonymous users can only read published programs/sessions/content; applications, health notes, subscribers and audit logs have **no** anon policies.
 - Applications are written through `submit_application()` (service role only, atomic seat/waitlist logic).
-- Health answers live in `application_sensitive_notes`: excluded from lists, e-mails and default CSV; readable only with `can_view_sensitive`; every read/export is audit-logged; owners can delete.
+- Health answers live in `application_sensitive_notes`; senior trial participant characteristics live in `senior_trial_inquiry_sensitive_details`. Both are excluded from lists, readable only with `can_view_sensitive`, and every read is audit-logged; owners can delete.
 - All `/api/admin/*` handlers verify the session with Supabase Auth **and** an `admin_profiles` row; state-changing requests are same-origin only.
 
 ## Develop
