@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Chapter } from "@/components/ui";
-import { getContent } from "@/lib/content";
 import { isLang } from "@/lib/i18n";
+
+const trialFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdZvP1wAcsUpepbh6YM8TwKAg7EJYADfC56zElMICOBcV9XeA/viewform";
 
 const copy = {
   ko: {
@@ -11,7 +12,7 @@ const copy = {
     title: "매주 한 번, 33번의 음악치료\n그 뒤에 남는 것",
     intro:
       "데이케어센터와 요양시설의 시니어를 위한 음악치료. 한 회기의 반응을 세심하게 관찰하고 기록해, 다음 만남의 방향으로 이어갑니다.",
-    inquiry: "기관 프로그램 문의",
+    inquiry: "무료 시강 신청",
     general: "일반 프로그램 보기",
     rhythm: "매주 이어지는 세션",
     observation: "관찰 가능한 반응",
@@ -54,7 +55,7 @@ const copy = {
     privacyBody:
       "영상은 사전 동의가 있는 경우에만 치료 목적의 내부 검토에 사용합니다. 사례를 공유할 때는 개인을 알아볼 수 있는 정보를 보호하고, 필요한 내용만 적절한 범위에서 나눕니다.",
     faqEyebrow: "FOR CARE SETTINGS",
-    faqTitle: "기관 프로그램 안내",
+    faqTitle: "무료 시강 안내",
     faqs: [
       ["어떤 기관에서 문의할 수 있나요?", "데이케어센터와 요양시설 등 시니어 케어 기관에서 문의하실 수 있습니다."],
       ["회기 일정과 구성은 어떻게 정하나요?", "기관의 환경과 참여자 특성, 운영 일정을 먼저 듣고 함께 조율합니다."],
@@ -62,7 +63,6 @@ const copy = {
     ],
     ctaTitle: "기관 환경에 맞는 음악치료를 함께 이야기해요",
     ctaBody: "참여 인원과 공간, 희망하는 운영 방식 등을 알려주시면 가능한 구성을 함께 살펴보겠습니다.",
-    emailSubject: "시니어 음악치료 프로그램 문의",
     footerNote: "페이지의 기록 예시는 설명용이며, 특정 개인의 치료 결과를 보장하지 않습니다.",
   },
   en: {
@@ -70,7 +70,7 @@ const copy = {
     title: "Once a week, 33 sessions—\nwhat remains afterward",
     intro:
       "Music therapy for older adults in day-care centres and care homes. We observe and document each session, carrying what we learn into the next meeting.",
-    inquiry: "Enquire about a program",
+    inquiry: "Apply for a free trial",
     general: "Explore general programs",
     rhythm: "Sessions that continue",
     observation: "Observable responses",
@@ -121,7 +121,6 @@ const copy = {
     ],
     ctaTitle: "Let's discuss music therapy for your care setting",
     ctaBody: "Tell us about your participants, space, and preferred schedule, and we can explore a suitable format together.",
-    emailSubject: "Senior music therapy program enquiry",
     footerNote: "Examples on this page are illustrative and do not guarantee a particular therapeutic outcome.",
   },
 } as const;
@@ -141,9 +140,7 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const page = copy[lang];
-  const content = await getContent(lang);
   const titleFont = lang === "ko" ? "font-title-kr" : "font-title";
-  const emailHref = `mailto:${content.contact.email}?subject=${encodeURIComponent(page.emailSubject)}`;
 
   return (
     <div className="pb-24">
@@ -154,7 +151,7 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
         </h1>
         <p className="mt-6 max-w-2xl text-[15px] leading-[1.8] text-brown/75">{page.intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a className="btn btn-solid" href={emailHref}>{page.inquiry}</a>
+          <a className="btn btn-solid" href={trialFormUrl} target="_blank" rel="noopener noreferrer">{page.inquiry}</a>
           <Link className="btn" href={`/${lang}/program`}>{page.general}</Link>
         </div>
         <div className="mt-16 grid gap-px border-y border-[var(--rule)] bg-[var(--rule)] sm:grid-cols-3">
@@ -263,7 +260,7 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
         <div className="border border-[var(--rule)] bg-[#f8f4ee] px-6 py-10 text-center md:px-12 md:py-14">
           <h2 className={`${titleFont} text-2xl md:text-3xl`}>{page.ctaTitle}</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-[1.7] text-brown/75">{page.ctaBody}</p>
-          <a className="btn btn-solid mt-7" href={emailHref}>{page.inquiry}</a>
+          <a className="btn btn-solid mt-7" href={trialFormUrl} target="_blank" rel="noopener noreferrer">{page.inquiry}</a>
           <p className="mt-5 text-xs leading-[1.6] text-brown/60">{page.footerNote}</p>
         </div>
       </section>
