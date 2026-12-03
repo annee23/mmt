@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Chapter } from "@/components/ui";
 import { isLang } from "@/lib/i18n";
 
 const trialFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdZvP1wAcsUpepbh6YM8TwKAg7EJYADfC56zElMICOBcV9XeA/viewform";
+const activityPhotoSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/senior/therapy-session.jpg`;
 
 const copy = {
   ko: {
     eyebrow: "SENIOR MUSIC THERAPY",
-    title: "매주 한 번, 33번의 음악치료\n그 뒤에 남는 것",
+    title: "매주 한 번, 1년의 음악치료\n그 뒤에 남는 것",
     intro:
       "데이케어센터와 요양시설의 시니어를 위한 음악치료. 한 회기의 반응을 세심하게 관찰하고 기록해, 다음 만남의 방향으로 이어갑니다.",
     inquiry: "무료 시강 신청",
     general: "일반 프로그램 보기",
-    rhythm: "매주 이어지는 세션",
-    observation: "관찰 가능한 반응",
-    continuity: "다음 회기로 이어지는 기록",
+    featuresTitle: "전문성 · 체계성 · 개별성",
+    features: [
+      "전문 메디컬 음악치료사의 진행",
+      "체계적으로 설계된 음악치료 프로그램",
+      "어르신 개개인의 정서적·인지적·신체적 건강 증진",
+    ],
     whyEyebrow: "WHY DOCUMENTATION",
     whyTitle: "기록은 한 회기를 다음 회기로 잇습니다",
     whyIntro: "기록은 평가표가 아니라, 한 사람의 반응을 더 잘 이해하고 함께 돌보기 위한 단서입니다.",
@@ -38,19 +43,10 @@ const copy = {
       ["다음 계획", "관찰한 내용을 바탕으로 준비할 활동"],
     ],
     exampleNote: "기록 예시는 설명을 위한 일반 예시입니다. 실제 사례 정보는 동의와 개인정보 보호 원칙에 따라 다룹니다.",
-    processEyebrow: "FROM SESSION TO SESSION",
-    processTitle: "한 회기의 기록이 다음 만남을 준비합니다",
-    steps: [
-      ["관찰하기", "음악 안에서 나타나는 말과 움직임, 호흡, 표정을 살핍니다."],
-      ["기록하기", "‘좋아 보였다’는 해석보다 구체적으로 관찰한 반응을 남깁니다."],
-      ["돌아보기", "필요한 경우 동의를 바탕으로 영상을 내부 검토에 활용합니다."],
-      ["계획하기", "기록을 다음 회기의 음악과 활동을 준비하는 데 참고합니다."],
-    ],
-    storyEyebrow: "A CONTINUOUS STORY",
-    storyTitle: "33회기의 기록이 모이면",
-    storyBody:
-      "한 사례에서 매주 쌓인 33회의 기록은 한 순간의 반응을 지나치지 않고, 시간의 흐름 속에서 다시 살펴볼 수 있게 합니다. 변화의 모습과 속도는 사람마다 다르기에, 기록은 결과를 약속하기보다 다음 만남을 더 세심하게 준비하는 데 쓰입니다.",
-    timeline: ["말과 소리", "리듬과 표현", "기억과 관계", "각자의 속도"],
+    processEyebrow: "FROM WORDS TO BREATH",
+    processTitle: "음악으로 이어지는 작은 변화",
+    processSteps: ["단어에서 문장으로", "감정을 표현하고", "기억을 불러오고", "호흡이 길어져요."],
+    activityPhotoAlt: "요양기관에서 음악치료 활동을 진행하는 모습",
     privacyTitle: "기록과 영상은 신중하게 다룹니다",
     privacyBody:
       "영상은 사전 동의가 있는 경우에만 치료 목적의 내부 검토에 사용합니다. 사례를 공유할 때는 개인을 알아볼 수 있는 정보를 보호하고, 필요한 내용만 적절한 범위에서 나눕니다.",
@@ -67,14 +63,17 @@ const copy = {
   },
   en: {
     eyebrow: "SENIOR MUSIC THERAPY",
-    title: "Once a week, 33 sessions—\nwhat remains afterward",
+    title: "Once a week, a year of music therapy—\nwhat remains afterward",
     intro:
       "Music therapy for older adults in day-care centres and care homes. We observe and document each session, carrying what we learn into the next meeting.",
     inquiry: "Apply for a free trial",
     general: "Explore general programs",
-    rhythm: "Sessions that continue",
-    observation: "Observable responses",
-    continuity: "Notes that inform what comes next",
+    featuresTitle: "Expertise · Structure · Individuality",
+    features: [
+      "Led by a medical music therapist",
+      "A systematically designed music therapy program",
+      "Supporting each older adult's emotional, cognitive, and physical well-being",
+    ],
     whyEyebrow: "WHY DOCUMENTATION",
     whyTitle: "Notes connect one session to the next",
     whyIntro: "Documentation is not a scorecard. It is a way to understand each person's responses and support care together.",
@@ -96,19 +95,10 @@ const copy = {
       ["Next steps", "Activities to prepare based on observations"],
     ],
     exampleNote: "Examples are illustrative only. Information from actual sessions is handled with consent and privacy safeguards.",
-    processEyebrow: "FROM SESSION TO SESSION",
-    processTitle: "Each note helps prepare for the next meeting",
-    steps: [
-      ["Observe", "Notice words, movement, breath, and expression during music."],
-      ["Document", "Record specific observations instead of broad judgments."],
-      ["Review", "When appropriate, review video internally and only with consent."],
-      ["Plan", "Use the notes to prepare music and activities for the next session."],
-    ],
-    storyEyebrow: "A CONTINUOUS STORY",
-    storyTitle: "When 33 sessions of notes come together",
-    storyBody:
-      "In one case, weekly notes across 33 sessions made it possible to revisit small responses over time. Each person's pace and experience is different; documentation does not promise an outcome, but helps us prepare more thoughtfully for the next meeting.",
-    timeline: ["Words and sounds", "Rhythm and expression", "Memory and connection", "At an individual pace"],
+    processEyebrow: "FROM WORDS TO BREATH",
+    processTitle: "Small changes that unfold through music",
+    processSteps: ["From words to sentences", "Expressing emotions", "Bringing memories back", "Breathing grows longer"],
+    activityPhotoAlt: "A music therapist leading a session at a care facility",
     privacyTitle: "Records and video are handled with care",
     privacyBody:
       "Video is used for internal therapeutic review only when prior consent is in place. When sharing a case, identifying details are protected and only appropriate information is shared.",
@@ -154,13 +144,16 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
           <a className="btn btn-solid" href={trialFormUrl} target="_blank" rel="noopener noreferrer">{page.inquiry}</a>
           <Link className="btn" href={`/${lang}/program`}>{page.general}</Link>
         </div>
-        <div className="mt-16 grid gap-px border-y border-[var(--rule)] bg-[var(--rule)] sm:grid-cols-3">
-          {[page.rhythm, page.observation, page.continuity].map((item, index) => (
-            <p key={item} className="bg-ivory px-5 py-5">
-              <span className="font-title block text-xl text-burgundy">0{index + 1}</span>
-              <span className="mt-2 block text-sm">{item}</span>
-            </p>
-          ))}
+        <div className="mt-16 border-y border-[var(--rule)] py-5">
+          <h2 className={`${titleFont} text-xl text-burgundy`}>{page.featuresTitle}</h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-5">
+            {page.features.map((feature) => (
+              <li key={feature} className="flex gap-3 text-sm leading-[1.7] text-brown/80">
+                <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-burgundy" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </header>
 
@@ -204,36 +197,32 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
       <section aria-labelledby="process-title" className="wrap py-16 md:py-24">
         <Chapter no="03" label={page.processEyebrow} />
         <h2 id="process-title" className={`${titleFont} mt-8 max-w-2xl text-3xl leading-[1.3]`}>{page.processTitle}</h2>
-        <ol className="mt-10 grid gap-8 border-t border-[var(--rule-strong)] pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          {page.steps.map(([title, body], index) => (
-            <li key={title}>
-              <span className="font-title text-3xl text-burgundy">0{index + 1}</span>
-              <h3 className={`${titleFont} mt-4 text-xl`}>{title}</h3>
-              <p className="mt-3 leading-[1.7] text-brown/75">{body}</p>
+        <ol
+          aria-labelledby="process-title"
+          tabIndex={0}
+          className="mt-10 flex items-center gap-3 overflow-x-auto border-y border-[var(--rule-strong)] py-6 md:justify-between md:overflow-visible"
+        >
+          {page.processSteps.map((step, index) => (
+            <li key={step} className="flex shrink-0 items-center gap-3">
+              <span className={`${titleFont} whitespace-nowrap text-base text-brown md:text-center md:text-lg`}>{step}</span>
+              {index < page.processSteps.length - 1 && <span aria-hidden className="text-xl text-burgundy">→</span>}
             </li>
           ))}
         </ol>
       </section>
 
-      <section aria-labelledby="story-title" className="bg-brown py-16 text-paper md:py-24">
-        <div className="wrap">
-          <Chapter no="04" label={page.storyEyebrow} />
-          <div className="mt-8 grid gap-10 md:grid-cols-12 md:gap-14">
-            <h2 id="story-title" className={`${titleFont} text-3xl leading-[1.3] text-paper md:col-span-4`}>{page.storyTitle}</h2>
-            <div className="md:col-span-8">
-              <p className="max-w-3xl leading-[1.8] text-paper/80">{page.storyBody}</p>
-              <ol className="mt-10 grid grid-cols-2 gap-4 border-t border-paper/20 pt-6 sm:grid-cols-4">
-                {page.timeline.map((item, index) => (
-                  <li key={item} className="font-title text-lg text-[#efb8dc]">
-                    <span className="mb-3 block h-2 w-2 rounded-full bg-[#efb8dc]" aria-hidden />
-                    <span className="text-sm leading-[1.5]">{item}</span>
-                    {index < page.timeline.length - 1 && <span className="sr-only"> → </span>}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
+      <section className="bg-[#f8f4ee] py-10 md:py-16">
+        <figure className="wrap overflow-hidden border border-[var(--rule)]">
+          <Image
+            src={activityPhotoSrc}
+            alt={page.activityPhotoAlt}
+            width={1122}
+            height={768}
+            unoptimized
+            sizes="(min-width: 1280px) 1280px, 100vw"
+            className="block h-auto w-full"
+          />
+        </figure>
       </section>
 
       <section aria-labelledby="privacy-title" className="wrap border-b border-[var(--rule)] py-12 md:py-16">
@@ -244,7 +233,7 @@ export default async function SeniorProgramPage({ params }: PageProps<"/[lang]/s
       </section>
 
       <section aria-labelledby="faq-title" className="wrap py-16 md:py-24">
-        <Chapter no="05" label={page.faqEyebrow} />
+        <Chapter no="04" label={page.faqEyebrow} />
         <h2 id="faq-title" className={`${titleFont} mt-8 text-3xl`}>{page.faqTitle}</h2>
         <dl className="mt-8 max-w-4xl divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
           {page.faqs.map(([question, answer]) => (
